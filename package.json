@@ -24,7 +24,7 @@
     "tauri:build": "cargo tauri build"
   },
   "devDependencies": {
-    "@playwright/test": "~1.66.0",
+    "@playwright/test": "~1.66.1",
     "@sveltejs/vite-plugin-svelte": "~7.3.3",
     "concurrently": "^10.1.0",
     "fake-indexeddb": "~6.2.9",
