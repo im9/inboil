@@ -13,7 +13,7 @@ importers:
         version: 1.66.1
       '@sveltejs/vite-plugin-svelte':
         specifier: ~7.3.3
-        version: 7.3.3(svelte@5.60.2(@typescript-eslint/types@8.58.1))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
+        version: 7.3.3(svelte@5.60.2(@typescript-eslint/types@8.58.1))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
       concurrently:
         specifier: ^10.1.0
         version: 10.1.0
@@ -30,14 +30,14 @@ importers:
         specifier: ~6.0.3
         version: 6.0.3
       vite:
-        specifier: ~8.4.2
-        version: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
+        specifier: ~8.4.4
+        version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
       vitest:
         specifier: ~5.1.2
-        version: 5.1.2(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
+        version: 5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
       wrangler:
         specifier: ~4.176.0
-        version: 4.176.0(@types/node@26.6.12)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)))
+        version: 4.176.0(@types/node@26.6.12)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)))
 
   site:
     dependencies:
@@ -3105,14 +3105,14 @@ snapshots:
 
   '@cloudflare/workers-types@5.20261216.1': {}
 
-  '@cloudflare/workers-utils@0.67.0(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)))':
+  '@cloudflare/workers-utils@0.67.0(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)))':
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
       chalk: 5.3.0
       dotenv: 16.3.1
       undici: 8.13.1
     optionalDependencies:
-      vitest: 5.1.2(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
 
   '@cspotcode/source-map-support@0.8.1':
     dependencies:
@@ -3712,6 +3712,13 @@ snapshots:
       vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
       vitefu: 1.1.4(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
 
+  '@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.60.2(@typescript-eslint/types@8.58.1))(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))':
+    dependencies:
+      obug: 3.0.0
+      svelte: 5.60.2(@typescript-eslint/types@8.58.1)
+      vite: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
+      vitefu: 1.1.4(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
+
   '@tybys/wasm-util@0.10.5':
     dependencies:
       tslib: 2.9.1
@@ -3784,14 +3791,14 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@vitest/mocker@5.1.2(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))':
+  '@vitest/mocker@5.1.2(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.5.1
     optionalDependencies:
-      vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
+      vite: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
 
   '@vitest/spy@5.1.2': {}
 
@@ -5311,10 +5318,10 @@ snapshots:
     optionalDependencies:
       vite: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
 
-  vitest@5.1.2(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)):
+  vitest@5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
+      '@vitest/mocker': 5.1.2(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -5325,7 +5332,7 @@ snapshots:
       tinybench: 6.2.5
       tinyexec: 1.4.0
       tinyglobby: 0.2.17
-      vite: 8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
+      vite: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
       why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 26.6.12
@@ -5351,12 +5358,12 @@ snapshots:
       '@cloudflare/workerd-linux-arm64': 1.20261216.1
       '@cloudflare/workerd-windows-64': 1.20261216.1
 
-  wrangler@4.176.0(@types/node@26.6.12)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))):
+  wrangler@4.176.0(@types/node@26.6.12)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1))):
     dependencies:
       '@cloudflare/kv-asset-handler': 0.5.1
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261216.1)
       '@cloudflare/workers-types': 5.20261216.1
-      '@cloudflare/workers-utils': 0.67.0(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)))
+      '@cloudflare/workers-utils': 0.67.0(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)))
       '@cspotcode/source-map-support': 0.8.1
       '@types/yargs': 17.0.24
       cloudflare: 5.2.0
