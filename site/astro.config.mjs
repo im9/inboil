@@ -8,7 +8,7 @@ import path from 'node:path';
 const appSrc = path.resolve(fileURLToPath(import.meta.url), '../../src');
 
 export default defineConfig({
-  site: 'https://inboil.app',
+  site: 'https://inboil-site.pages.dev',
   outDir: './dist',
   prefetch: false,
   integrations: [
@@ -27,7 +27,7 @@ export default defineConfig({
           tag: 'script',
           content: `document.addEventListener('DOMContentLoaded',()=>{
   const a=document.querySelector('a.site-title');if(a)a.href='/';
-  const _appUrl=location.hostname==='localhost'?'http://localhost:5173':location.hostname.endsWith('.pages.dev')?'https://inboil.pages.dev':'https://app.inboil.app';
+  const _appUrl=location.hostname==='localhost'?'http://localhost:5173':'https://inboil.pages.dev';
   document.querySelectorAll('.app-link-dynamic').forEach(el=>{el.href=_appUrl});
   if(location.pathname.startsWith('/ja/'))document.cookie='lang=en;path=/;max-age=0';
   else if(location.pathname.startsWith('/docs/'))document.cookie='lang=en;path=/;max-age=31536000';
@@ -44,7 +44,7 @@ export default defineConfig({
     home.className='home-link';
     hdr.appendChild(home);
     const lnk=document.createElement('a');
-    lnk.href=location.hostname==='localhost'?'http://localhost:5173':location.hostname.endsWith('.pages.dev')?'https://inboil.pages.dev':'https://app.inboil.app';
+    lnk.href=location.hostname==='localhost'?'http://localhost:5173':'https://inboil.pages.dev';
     lnk.textContent='Open App';
     lnk.className='app-link';
     lnk.target='_blank';

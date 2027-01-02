@@ -71,7 +71,7 @@ export async function readFile(folder: string, filename: string): Promise<ArrayB
     const dir = await poolFolder(folder)
     const fileHandle = await dir.getFileHandle(filename)
     const file = await fileHandle.getFile()
-    return file.arrayBuffer()
+    return await file.arrayBuffer()
   } catch {
     return null
   }
@@ -186,7 +186,11 @@ async function saveMeta(entry: PoolEntry): Promise<void> {
     waveform: Array.from(entry.waveform),
   }
   const store = await poolTx('readwrite')
-  await poolReq(store.put(stored))
+  store.put(stored)
+  await new Promise<void>((resolve, reject) => {
+    store.transaction.oncomplete = () => resolve()
+    store.transaction.onabort = () => reject(store.transaction.error)
+  })
 }
 
 /** Load a PoolEntry by id. */
@@ -301,6 +305,15 @@ export async function importFiles(
     }
   }
   return results
+}
+
+/** Write an entry copied from another origin, keeping its metadata (see domainMove.ts). */
+export async function restoreEntry(entry: PoolEntry, data: ArrayBuffer): Promise<void> {
+  let filename = entry.path.split('/').pop()!
+  // A different sample may already use this path here
+  if (await readFile(entry.folder, filename)) filename = `${entry.id.slice(0, 8)}_${filename}`
+  await writeFile(entry.folder, filename, data)
+  await saveMeta({ ...entry, path: `${entry.folder}/${filename}` })
 }
 
 // ── Read sample from pool ────────────────────────────────────────────

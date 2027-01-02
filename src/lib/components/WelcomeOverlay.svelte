@@ -1,5 +1,6 @@
 <script lang="ts">
   import { lang, prefs, savePrefs } from '../state.svelte.ts'
+  import { APP_ORIGIN, DOCS_BASE, RETIRED_APP_ORIGIN } from '../siteUrls.ts'
   import { fade } from 'svelte/transition'
 
   interface Props {
@@ -7,12 +8,6 @@
     onStartEmpty: () => void
   }
   let { onLoadDemo, onStartEmpty }: Props = $props()
-
-  const docsBase = location.hostname === 'localhost'
-    ? 'http://localhost:4321'
-    : location.hostname.endsWith('.pages.dev')
-      ? 'https://inboil-site.pages.dev'
-      : 'https://inboil.app'
 
   const tutorialPath = $derived(
     lang.value === 'ja'
@@ -61,9 +56,14 @@
       </button>
     </div>
 
-    <a class="welcome-link" href="{docsBase}{tutorialPath}" target="_blank" rel="noopener">
+    <a class="welcome-link" href="{DOCS_BASE}{tutorialPath}" target="_blank" rel="noopener">
       {lang.value === 'ja' ? 'チュートリアルを見る →' : 'Getting Started Tutorial →'}
     </a>
+    {#if location.origin === APP_ORIGIN}
+      <a class="welcome-link move" href={RETIRED_APP_ORIGIN}>
+        {lang.value === 'ja' ? 'app.inboil.app の曲を移す →' : 'Bring songs from app.inboil.app →'}
+      </a>
+    {/if}
   </div>
 </div>
 
@@ -153,6 +153,11 @@
     opacity: 0.45;
     text-decoration: none;
     transition: opacity 80ms;
+  }
+
+  .welcome-link.move {
+    display: block;
+    margin-top: 8px;
   }
 
   .welcome-link:hover {
