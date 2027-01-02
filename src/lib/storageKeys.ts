@@ -7,6 +7,7 @@ export const OWNED_STORAGE_KEYS = [
   'inboil-lang',
   'inboil_recovery',
   'inboil-factory-pool-version',
+  'inboil-moved',
 ] as const
 
 /** Remove only inboil-owned keys from localStorage. */

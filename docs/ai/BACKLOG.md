@@ -22,6 +22,10 @@ Hardening tasks for signaling server (see ADR 019 §Security Hardening for desig
 - [x] **IP rate limiting** — 5 failed joins per IP / 10s → temporary block
 - [x] **Room code 8-char** — Extend from 6 to 8 characters (30-bit → 40-bit entropy)
 
+Custom domain retirement (`inboil.app` → `pages.dev`):
+
+- [ ] **Remove the data move before the domain expires** — Delete `domainMove.ts`, `MovePage.svelte`, `MoveReceiving.svelte`, their branch in `main.ts`, the link in `WelcomeOverlay.svelte`, `restoreEntry()`, `inboil-moved` in `storageKeys.ts`, everything but `DOCS_BASE` in `siteUrls.ts`, `e2e/domain-move.spec.ts` and the `inboil.app` redirect in `site/functions/_middleware.ts`. The app accepts projects posted from `app.inboil.app`, so a later owner of the domain could send data into it
+
 ## Performance: Audio Glitch (process() Budget Overrun)
 
 Chrome trace profiling (2026-04-03) revealed the root cause: **AudioWorklet process() p50=5.06ms consistently exceeds the 2.9ms budget** (128 samples @ 44.1kHz). 58.8% of calls overrun. The issue is not pattern-transition-specific — it is constant DSP weight.

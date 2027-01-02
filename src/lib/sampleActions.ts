@@ -64,8 +64,29 @@ export async function persistPendingSamples(projectId: string): Promise<void> {
   }
 }
 
+let restoring: Promise<void> = Promise.resolve()
+
+/** Register a sample restore so that samplesRestored() waits for it */
+export function trackRestore(restore: Promise<void>): Promise<void> {
+  restoring = restore
+  return restore
+}
+
+/** Resolves when the latest restore has settled — samplesByCell is incomplete before that */
+export async function samplesRestored(): Promise<void> {
+  let waited: Promise<void>
+  do {
+    waited = restoring
+    await waited.catch(() => {})
+  } while (waited !== restoring) // another project was opened meanwhile
+}
+
 /** Restore samples from IndexedDB — decode + cache in engine (sent on next sendPattern) */
-export async function restoreSamples(projectId: string): Promise<void> {
+export function restoreSamples(projectId: string): Promise<void> {
+  return trackRestore(doRestoreSamples(projectId))
+}
+
+async function doRestoreSamples(projectId: string): Promise<void> {
   clearSamples()
   const stored = await (await storage()).loadSamples(projectId)
   if (stored.length === 0) return

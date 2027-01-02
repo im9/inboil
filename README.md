@@ -80,7 +80,7 @@ docs/ai/                        # Design specs & ADRs
 
 ## Links
 
-- [Docs](https://inboil-site.pages.dev/ja/docs/)
+- [Docs](https://inboil-site.pages.dev/docs/)
 - [Support (Ko-fi)](https://ko-fi.com/inboil)
 
 ## License

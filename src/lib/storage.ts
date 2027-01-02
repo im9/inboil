@@ -95,6 +95,14 @@ function req<T>(r: IDBRequest<T>): Promise<T> {
   })
 }
 
+/** Resolve when the store's transaction commits. A quota failure can abort it after the request succeeded. */
+function committed(store: IDBObjectStore): Promise<void> {
+  return new Promise((resolve, reject) => {
+    store.transaction.oncomplete = () => resolve()
+    store.transaction.onabort = () => reject(store.transaction.error)
+  })
+}
+
 // ── Projects ─────────────────────────────────────────────────────────
 
 /** List all projects (lightweight: id + name + timestamps) */
@@ -116,7 +124,8 @@ export async function loadProject(id: string): Promise<StoredProject | null> {
 /** Save (upsert) a project */
 export async function saveProject(project: StoredProject): Promise<void> {
   const store = await tx(STORE, 'readwrite')
-  await req(store.put(project))
+  store.put(project)
+  await committed(store)
 }
 
 /** Delete a project by id */
@@ -140,7 +149,8 @@ export async function saveSample(projectId: string, trackId: number, patternInde
     createdAt: Date.now(),
     ...(packId ? { packId } : {}),
   }
-  await req(store.put(sample))
+  store.put(sample)
+  await committed(store)
 }
 
 /** Load all samples for a project */
@@ -170,7 +180,9 @@ export async function deleteSample(projectId: string, trackId: number, patternIn
 export async function saveUserPreset(voiceId: string, name: string, params: Record<string, number>): Promise<number> {
   const store = await tx(PRESET_STORE, 'readwrite')
   const preset: StoredPreset = { voiceId, name: name.slice(0, 16), params, createdAt: Date.now() }
-  return req(store.add(preset) as IDBRequest<number>)
+  const added = store.add(preset) as IDBRequest<number>
+  await committed(store)
+  return added.result
 }
 
 /** Load all user presets for a voice */

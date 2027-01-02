@@ -4,7 +4,7 @@
  */
 import type { SampleMeta } from './types.ts'
 import { song, ui, project, cloneSong, restoreSong, clearUndoStacks, cellForTrack, samplesByCell } from './state.svelte.ts'
-import { clearSamples, setSample, setSamplePack } from './sampleActions.ts'
+import { clearSamples, samplesRestored, setSample, setSamplePack, trackRestore } from './sampleActions.ts'
 import { projectSaveAs } from './projectActions.ts'
 import { validateSongData } from './validate.ts'
 import { makeDemoSong } from './demo.ts'
@@ -73,7 +73,9 @@ function resetProjectState(): void {
 // ── Public API ───────────────────────────────────────────────────────
 
 /** Export current project as a downloadable .inboil.json file */
-export function exportProjectJSON(): void {
+export async function exportProjectJSON(): Promise<void> {
+  // Right after a project load, samples are still decoding; exporting then would drop them
+  await samplesRestored()
   const snapshot = cloneSong()
   // Serialize samples per cell (ADR 110): key = "trackId_patternIndex"
   const samples: Record<string, { name: string; packId?: string; buffer?: string }> = {}
@@ -107,7 +109,7 @@ export async function importProjectJSON(json: string): Promise<void> {
   await projectSaveAs(song.name || 'Untitled')
   // Restore embedded samples (v2: trackId keys, v3: trackId_patternIndex keys)
   const samples = data.samples as Record<string, { name: string; packId?: string; buffer?: string }> | undefined
-  if (samples) await restoreEmbeddedSamples(samples)
+  if (samples) await trackRestore(restoreEmbeddedSamples(samples))
 }
 
 /** Load factory demo patterns as a new unsaved project */
@@ -129,7 +131,7 @@ export async function projectLoadDemo(): Promise<void> {
     resetProjectState()
     // Restore embedded samples
     const samples = data.samples as Record<string, { name: string; packId?: string; buffer?: string }> | undefined
-    if (samples) await restoreEmbeddedSamples(samples)
+    if (samples) await trackRestore(restoreEmbeddedSamples(samples))
   } catch (e) {
     console.error('[demo] Failed to load demo song, falling back to built-in:', e)
     restoreSong(makeDemoSong())

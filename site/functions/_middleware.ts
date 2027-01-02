@@ -1,5 +1,7 @@
 /**
- * Cloudflare Pages middleware — locale redirect.
+ * Cloudflare Pages middleware — retired domain redirect, then locale redirect.
+ *
+ * Requests to the retired custom domain go to the same path on pages.dev.
  *
  * If the visitor's Accept-Language starts with "ja" and the URL is under
  * the English docs root (/docs/), redirect to the Japanese equivalent
@@ -9,6 +11,10 @@
  */
 export const onRequest: PagesFunction = async ({ request, next }) => {
   const url = new URL(request.url);
+
+  if (url.hostname === 'inboil.app') {
+    return Response.redirect(`https://inboil-site.pages.dev${url.pathname}${url.search}`, 301);
+  }
 
   // Only redirect /docs/* paths (not /ja/docs/*, not assets, not LP)
   if (!url.pathname.startsWith('/docs/')) return next();
