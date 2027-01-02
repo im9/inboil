@@ -24,10 +24,10 @@ A web-based groovebox inspired by Elektron hardware and OP-XY, built with Svelte
 
 | ADR | Decision |
 |---|---|
-| [001-wasm-dsp.md](./adr/001-wasm-dsp.md) | C++/WASM as long-term DSP target |
-| [002-ts-worklet.md](./adr/002-ts-worklet.md) | TypeScript AudioWorklet as current runtime |
-| [003-bpm-synced-delay.md](./adr/003-bpm-synced-delay.md) | Delay time stored as beat fraction |
-| [004-queued-pattern-switch.md](./adr/004-queued-pattern-switch.md) | Pattern changes queue to loop boundary |
+| [001-wasm-dsp.md](./adr/archive/001-wasm-dsp.md) | C++/WASM as long-term DSP target |
+| [002-ts-worklet.md](./adr/archive/002-ts-worklet.md) | TypeScript AudioWorklet as current runtime |
+| [003-bpm-synced-delay.md](./adr/archive/003-bpm-synced-delay.md) | Delay time stored as beat fraction |
+| [004-queued-pattern-switch.md](./adr/archive/004-queued-pattern-switch.md) | Pattern changes queue to loop boundary |
 
 ### Deprecated Files
 
